@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KodNest Premium Build System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="project-name">KodNest Premium</div>
+        <div class="progress-indicator">Step 1 / 5</div>
+        <div class="status-badge status-in-progress">In Progress</div>
+    </div>
+
+    <!-- Context Header -->
+    <header class="context-header">
+        <h1>Define Your Product Vision</h1>
+        <p class="subtext">Outline the core value proposition and target audience for your SaaS.</p>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Primary Workspace -->
+        <main class="primary-workspace">
+            <div class="card">
+                <h2>Product Details</h2>
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" placeholder="e.g., Nexus Analytics">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="4" placeholder="Describe your product's main function..."></textarea>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary">Save Configuration</button>
+                    <button class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Configuration</h2>
+                 <div class="checkbox-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        Enable Analytics
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Allow Public Access
+                    </label>
+                </div>
+            </div>
+        </main>
+
+        <!-- Secondary Panel -->
+        <aside class="secondary-panel">
+            <div class="panel-section">
+                <h3>Why this step?</h3>
+                <p>Defining the vision early prevents scope creep later. Be specific about who this is for.</p>
+            </div>
+            
+            <div class="panel-section">
+                <h3>AI Prompt</h3>
+                <div class="prompt-box">
+                    Create a B2C SaaS product description for a premium analytics tool targeting freelance designers.
+                </div>
+                <button class="btn btn-secondary btn-full btn-sm">Copy Prompt</button>
+            </div>
+
+            <div class="panel-section actions">
+                 <button class="btn btn-secondary btn-full">Build in Lovable</button>
+                 <div class="feedback-buttons">
+                    <button class="btn btn-secondary btn-half">It Worked</button>
+                    <button class="btn btn-secondary btn-half">Error</button>
+                 </div>
+                 <button class="btn btn-secondary btn-full">Add Screenshot</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Proof Footer -->
+    <footer class="proof-footer">
+        <div class="proof-item">
+            <input type="checkbox" id="proof-ui">
+            <label for="proof-ui">UI Built</label>
+        </div>
+        <div class="proof-item">
+            <input type="checkbox" id="proof-logic">
+            <label for="proof-logic">Logic Working</label>
+        </div>
+        <div class="proof-item">
+            <input type="checkbox" id="proof-test">
+            <label for="proof-test">Test Passed</label>
+        </div>
+        <div class="proof-item">
+             <input type="checkbox" id="proof-deployed">
+            <label for="proof-deployed">Deployed</label>
+        </div>
+    </footer>
+
+</body>
+</html>

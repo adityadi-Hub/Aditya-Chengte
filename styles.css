@@ -1,0 +1,320 @@
+/* 
+   KodNest Premium Build System
+   Design Philosophy: Calm, Intentional, Coherent, Confident
+*/
+
+:root {
+    /* Color System */
+    --bg-color: #F7F6F3;
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --accent-color: #8B0000;
+    --border-color: #E0E0E0;
+    --card-bg: #FFFFFF;
+    --success-color: #4CAF50; /* Muted green */
+    --warning-color: #FFC107; /* Muted amber */
+    
+    /* Spacing System */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 64px;
+
+    /* Typography */
+    --font-heading: 'Crimson Pro', serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    
+    --transition-speed: 200ms;
+    --transition-ease: ease-in-out;
+}
+
+/* Global Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+h1 { font-size: 32px; margin-bottom: var(--space-xs); }
+h2 { font-size: 24px; margin-bottom: var(--space-sm); }
+h3 { font-size: 18px; margin-bottom: var(--space-xs); }
+
+p {
+    max-width: 720px;
+    margin-bottom: var(--space-sm);
+    color: var(--text-primary);
+}
+
+.subtext {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-family: var(--font-heading);
+    font-style: italic;
+}
+
+/* Layout Structure */
+.top-bar {
+    height: 60px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-md);
+    background: var(--bg-color);
+    flex-shrink: 0;
+}
+
+.context-header {
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+    background: var(--bg-color);
+    border-bottom: 1px solid transparent; /* Placeholder for scroll state if needed */
+    flex-shrink: 0;
+}
+
+.main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden; /* Prevent body scroll, allow panel scroll */
+}
+
+/* Primary Workspace */
+.primary-workspace {
+    flex: 7;
+    padding: var(--space-md);
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+}
+
+/* Secondary Panel */
+.secondary-panel {
+    flex: 3;
+    padding: var(--space-md);
+    background: #FCFBF9; /* Slightly different to distinguish */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+/* Proof Footer */
+.proof-footer {
+    height: 50px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    font-family: var(--font-body);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* Components */
+
+/* Status Badge */
+.status-badge {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+.status-in-progress {
+    background: #FFF8E1;
+    border-color: #FFE082;
+    color: #8D6E63;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+    font-family: var(--font-body);
+    font-weight: 500;
+}
+
+/* Project Name */
+.project-name {
+    font-weight: 600;
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: var(--space-md);
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 16px;
+    background: #FFFFFF;
+    transition: border-color var(--transition-speed) var(--transition-ease);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed) var(--transition-ease);
+    font-family: var(--font-body);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+    border: 1px solid var(--accent-color);
+}
+
+.btn-primary:hover {
+    background: #660000;
+    border-color: #660000;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-primary);
+    background: rgba(0,0,0,0.02);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-half {
+    flex: 1;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* Panel Specifics */
+.panel-section {
+    margin-bottom: var(--space-md);
+}
+
+.panel-section h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-body);
+}
+
+.prompt-box {
+    background: #F0EFED;
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: var(--space-xs);
+    border: 1px solid var(--border-color);
+}
+
+.feedback-buttons {
+    display: flex;
+    gap: var(--space-xs);
+    margin: var(--space-xs) 0;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+/* Checkboxes */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Proof Footer Items */
+.proof-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.proof-item input[type="checkbox"] {
+    accent-color: var(--accent-color);
+}
