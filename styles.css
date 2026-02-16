@@ -280,7 +280,8 @@ label {
 }
 
 input[type="text"],
-textarea {
+textarea,
+select {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--border-color);
@@ -292,7 +293,8 @@ textarea {
 }
 
 input[type="text"]:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
     outline: none;
     border-color: var(--accent-color);
 }
@@ -315,6 +317,8 @@ textarea:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
+    /* For link buttons */
 }
 
 .btn-primary {
@@ -413,4 +417,54 @@ textarea:focus {
 
 .proof-item input[type="checkbox"] {
     accent-color: var(--accent-color);
+}
+
+/* Hero Section */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-xl) var(--space-md);
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 48px;
+    margin-bottom: var(--space-sm);
+    max-width: 800px;
+}
+
+.hero-subtext {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+    max-width: 600px;
+}
+
+/* Empty States */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-xl);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    background: #FAFAFA;
+    height: 100%;
+}
+
+.empty-state-icon {
+    font-size: 32px;
+    margin-bottom: var(--space-sm);
+    color: var(--text-secondary);
+}
+
+.empty-state-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 400px;
 }

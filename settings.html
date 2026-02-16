@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings - KodNest Premium</title>
+    <title>Settings - Job Notification Tracker</title>
     <link rel="stylesheet" href="styles.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"
@@ -15,7 +15,7 @@
 
     <!-- Navigation Bar -->
     <nav class="nav-bar">
-        <div class="project-name">KodNest Premium</div>
+        <div class="project-name">Job Notification Tracker</div>
         <div class="hamburger" onclick="toggleMenu()">☰</div>
         <div class="nav-links">
             <a href="dashboard.html" class="nav-link">Dashboard</a>
@@ -29,8 +29,58 @@
     <!-- Context Header -->
     <header class="context-header">
         <h1>Settings</h1>
-        <p class="subtext">This section will be built in the next step.</p>
+        <p class="subtext">Configure your job tracking preferences.</p>
     </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <main class="primary-workspace">
+            <div class="card">
+                <h2>Preferences</h2>
+                <div class="form-group">
+                    <label>Role Keywords</label>
+                    <input type="text" placeholder="e.g. Frontend Developer, React Engineer">
+                </div>
+                <div class="form-group">
+                    <label>Preferred Locations</label>
+                    <input type="text" placeholder="e.g. San Francisco, Remote, London">
+                </div>
+                <div class="form-group">
+                    <label>Work Mode</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-container">
+                            <input type="radio" name="mode" checked>
+                            <span class="checkmark"></span>
+                            Remote
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="radio" name="mode">
+                            <span class="checkmark"></span>
+                            Hybrid
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="radio" name="mode">
+                            <span class="checkmark"></span>
+                            Onsite
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Experience Level</label>
+                    <select>
+                        <option>Junior (0-2 years)</option>
+                        <option selected>Mid (3-5 years)</option>
+                        <option>Senior (5+ years)</option>
+                        <option>Lead/Staff (8+ years)</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary">Save Preferences</button>
+                    <button class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+        </main>
+    </div>
 
     <script>
         function toggleMenu() {
