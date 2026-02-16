@@ -419,6 +419,7 @@ select:focus {
     accent-color: var(--accent-color);
 }
 
+/* ... Previous styles ... */
 /* Hero Section */
 .hero-section {
     display: flex;
@@ -467,4 +468,214 @@ select:focus {
     font-size: 16px;
     color: var(--text-secondary);
     max-width: 400px;
+}
+
+/* --- New Styles for Data & Rendering --- */
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    padding: var(--space-sm);
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    align-items: center;
+}
+
+.search-input-wrapper {
+    flex: 2;
+    min-width: 200px;
+}
+
+.filter-select {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* Job Card */
+.job-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    transition: transform var(--transition-speed);
+}
+
+.job-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.job-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.job-title {
+    font-size: 18px;
+    color: var(--accent-color);
+    /* Premium feel */
+    margin-bottom: 4px;
+}
+
+.job-company {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.job-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.job-meta span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.job-footer {
+    border-top: 1px solid var(--border-color);
+    margin-top: var(--space-xs);
+    padding-top: var(--space-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.posted-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.card-actions {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+/* Badges */
+.source-badge {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-linkedin {
+    background-color: #0077b5;
+    color: white;
+}
+
+.badge-naukri {
+    background-color: #FFEB3B;
+    color: #333;
+}
+
+.badge-indeed {
+    background-color: #2164f3;
+    color: white;
+}
+
+.badge-glassdoor {
+    background-color: #0CAA41;
+    color: white;
+}
+
+.badge-googlecareers {
+    background-color: #4285F4;
+    color: white;
+}
+
+.badge-zohocareers {
+    background-color: #D32F2F;
+    color: white;
+}
+
+.badge-amazonjobs {
+    background-color: #FF9900;
+    color: white;
+}
+
+/* Tags */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    background: var(--bg-color);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.job-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+    font-size: 14px;
+    margin-bottom: var(--space-md);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
 }
