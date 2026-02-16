@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - KodNest Premium</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="project-name">KodNest Premium</div>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="saved.html" class="nav-link">Saved</a>
+            <a href="digest.html" class="nav-link">Digest</a>
+            <a href="settings.html" class="nav-link">Settings</a>
+            <a href="proof.html" class="nav-link">Proof</a>
+        </div>
+    </nav>
+
+    <!-- Context Header -->
+    <header class="context-header">
+        <h1>Dashboard</h1>
+        <p class="subtext">This section will be built in the next step.</p>
+    </header>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+    </script>
+
+</body>
+
+</html>

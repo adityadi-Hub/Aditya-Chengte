@@ -11,9 +11,11 @@
     --accent-color: #8B0000;
     --border-color: #E0E0E0;
     --card-bg: #FFFFFF;
-    --success-color: #4CAF50; /* Muted green */
-    --warning-color: #FFC107; /* Muted amber */
-    
+    --success-color: #4CAF50;
+    /* Muted green */
+    --warning-color: #FFC107;
+    /* Muted amber */
+
     /* Spacing System */
     --space-xs: 8px;
     --space-sm: 16px;
@@ -24,10 +26,10 @@
     /* Typography */
     --font-heading: 'Crimson Pro', serif;
     --font-body: 'Inter', sans-serif;
-    
+
     --radius-sm: 4px;
     --radius-md: 6px;
-    
+
     --transition-speed: 200ms;
     --transition-ease: ease-in-out;
 }
@@ -51,16 +53,30 @@ body {
 }
 
 /* Typography */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
     font-family: var(--font-heading);
     font-weight: 600;
     color: var(--text-primary);
     line-height: 1.2;
 }
 
-h1 { font-size: 32px; margin-bottom: var(--space-xs); }
-h2 { font-size: 24px; margin-bottom: var(--space-sm); }
-h3 { font-size: 18px; margin-bottom: var(--space-xs); }
+h1 {
+    font-size: 32px;
+    margin-bottom: var(--space-xs);
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: var(--space-sm);
+}
+
+h3 {
+    font-size: 18px;
+    margin-bottom: var(--space-xs);
+}
 
 p {
     max-width: 720px;
@@ -76,7 +92,7 @@ p {
 }
 
 /* Layout Structure */
-.top-bar {
+.nav-bar {
     height: 60px;
     border-bottom: 1px solid var(--border-color);
     display: flex;
@@ -85,19 +101,97 @@ p {
     padding: 0 var(--space-md);
     background: var(--bg-color);
     flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
+
+.nav-links {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: 18px 0;
+    /* Match height of nav bar minus borders roughly */
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition-speed) var(--transition-ease);
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+}
+
+.nav-link.active {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+/* Mobile Responsive Navigation */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--bg-color);
+        border-bottom: 1px solid var(--border-color);
+        padding: var(--space-md);
+        gap: var(--space-sm);
+        z-index: 99;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-link {
+        padding: var(--space-xs) 0;
+        width: 100%;
+        border-bottom: none;
+        /* Remove underline active state for mobile list */
+        border-left: 2px solid transparent;
+        /* Side border for active state */
+        padding-left: var(--space-sm);
+    }
+
+    .nav-link.active {
+        border-bottom-color: transparent;
+        border-left-color: var(--accent-color);
+        background: rgba(139, 0, 0, 0.05);
+        /* Subtle background for active mobile */
+    }
+}
+
 
 .context-header {
     padding: var(--space-lg) var(--space-md) var(--space-md);
     background: var(--bg-color);
-    border-bottom: 1px solid transparent; /* Placeholder for scroll state if needed */
+    border-bottom: 1px solid transparent;
+    /* Placeholder for scroll state if needed */
     flex-shrink: 0;
 }
 
 .main-layout {
     display: flex;
     flex: 1;
-    overflow: hidden; /* Prevent body scroll, allow panel scroll */
+    overflow: hidden;
+    /* Prevent body scroll, allow panel scroll */
 }
 
 /* Primary Workspace */
@@ -112,7 +206,8 @@ p {
 .secondary-panel {
     flex: 3;
     padding: var(--space-md);
-    background: #FCFBF9; /* Slightly different to distinguish */
+    background: #FCFBF9;
+    /* Slightly different to distinguish */
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -145,6 +240,7 @@ p {
     border-radius: var(--radius-sm);
     font-weight: 500;
 }
+
 .status-in-progress {
     background: #FFF8E1;
     border-color: #FFE082;
@@ -240,7 +336,7 @@ textarea:focus {
 
 .btn-secondary:hover {
     border-color: var(--text-primary);
-    background: rgba(0,0,0,0.02);
+    background: rgba(0, 0, 0, 0.02);
 }
 
 .btn-full {
